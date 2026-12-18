@@ -1,0 +1,203 @@
+==============================================================================
+DEMO 1 — Customer A books a 'Setup & onboarding' session
+==============================================================================
+👤 Customer A (Alex): /start
+🤖 Bot → Customer A (Alex):
+    Welcome! 👋 I'm the booking assistant.
+    Choose an option below or type /help.
+    [Menu: 📅 Book appointment | 💼 Services & prices | 📋 My bookings | ℹ️ About]
+
+👤 Customer A (Alex): 📅 Book appointment
+🤖 Bot → Customer A (Alex):
+    Great! Please choose a service:
+    [ Consultation (30 min) · 30 min ]
+    [ Setup & onboarding (60 min) · 60 min ]
+    [ Follow-up session (45 min) · 45 min ]
+
+👆 Customer A (Alex) taps: Setup & onboarding (60 min)
+✏️ Bot edits message for Customer A (Alex):
+    Setup & onboarding (60 min) · 60 min
+    
+    📅 Pick a date:
+    [ Sat, 19 Dec ]
+    [ Mon, 21 Dec ]
+    [ Tue, 22 Dec ]
+    [ Wed, 23 Dec ]
+    [ Thu, 24 Dec ]
+    [ ⬅️ Back to services ]
+
+↩️ Callback acknowledged
+
+👆 Customer A (Alex) taps: date 2026-12-19
+✏️ Bot edits message for Customer A (Alex):
+    🗓 Sat, 19 Dec
+    
+    Pick a time slot:
+    [ 10:00 ]
+    [ 12:00 ]
+    [ 15:00 ]
+    [ 17:00 ]
+    [ ⬅️ Back to dates ]
+
+↩️ Callback acknowledged
+
+👆 Customer A (Alex) taps: 12:00
+↩️ Callback acknowledged
+
+✏️ Bot edits message for Customer A (Alex):
+    Service: Setup & onboarding (60 min) (60 min)
+    Date: Sat, 19 Dec at 12:00
+    
+    👤 What is your name?
+
+👤 Customer A (Alex): Alex Morgan
+🤖 Bot → Customer A (Alex):
+    Thanks, Alex Morgan! 📞 Please enter your phone number (e.g. +1 555 010 1234) so we can confirm your booking:
+
+👤 Customer A (Alex): +1 555 010 1234
+🤖 Bot → Customer A (Alex):
+    Service: Setup & onboarding (60 min) (60 min)
+    Date: Sat, 19 Dec at 12:00
+    Name: Alex Morgan
+    Phone: +1 555 010 1234
+    
+    Press Confirm to book this slot:
+    [ ✅ Confirm ]  [ ❌ Cancel ]
+
+👆 Customer A (Alex) taps: ✅ Confirm
+↩️ Callback toast: Booked!
+
+✏️ Bot edits message for Customer A (Alex):
+    ✅ Booking confirmed! Your booking number is #1.
+    
+    Service: Setup & onboarding (60 min) (60 min)
+    Date: Sat, 19 Dec at 12:00
+    Name: Alex Morgan
+    Phone: +1 555 010 1234
+    
+    We will contact you on the phone number above if anything changes.
+
+🤖 Bot → Admin:
+    🆕 New booking #1
+    Service: Setup & onboarding (60 min) (60 min)
+    Date: Sat, 19 Dec at 12:00
+    Name: Alex Morgan
+    Phone: +1 555 010 1234
+    Telegram: @alex (id 101)
+
+👤 Customer A (Alex): 📋 My bookings
+🤖 Bot → Customer A (Alex):
+    📋 Your bookings:
+    • #1 — Setup & onboarding (60 min), Sat, 19 Dec at 12:00 [new]
+
+==============================================================================
+DEMO 2 — Customer B tries the same 12:00 slot, gets validation feedback
+==============================================================================
+👤 Customer B (Maria): /start
+🤖 Bot → Customer B (Maria):
+    Welcome! 👋 I'm the booking assistant.
+    Choose an option below or type /help.
+    [Menu: 📅 Book appointment | 💼 Services & prices | 📋 My bookings | ℹ️ About]
+
+👤 Customer B (Maria): 📅 Book appointment
+🤖 Bot → Customer B (Maria):
+    Great! Please choose a service:
+    [ Consultation (30 min) · 30 min ]
+    [ Setup & onboarding (60 min) · 60 min ]
+    [ Follow-up session (45 min) · 45 min ]
+
+👆 Customer B (Maria) taps: Consultation (30 min)
+✏️ Bot edits message for Customer B (Maria):
+    Consultation (30 min) · 30 min
+    
+    📅 Pick a date:
+    [ Sat, 19 Dec ]
+    [ Mon, 21 Dec ]
+    [ Tue, 22 Dec ]
+    [ Wed, 23 Dec ]
+    [ Thu, 24 Dec ]
+    [ ⬅️ Back to services ]
+
+↩️ Callback acknowledged
+
+👆 Customer B (Maria) taps: date 2026-12-19
+✏️ Bot edits message for Customer B (Maria):
+    🗓 Sat, 19 Dec
+    
+    Pick a time slot:
+    [ 10:00 ]
+    [ 15:00 ]
+    [ 17:00 ]
+    [ ⬅️ Back to dates ]
+
+↩️ Callback acknowledged
+
+👆 Customer B (Maria) taps: 15:00
+↩️ Callback acknowledged
+
+✏️ Bot edits message for Customer B (Maria):
+    Service: Consultation (30 min) (30 min)
+    Date: Sat, 19 Dec at 15:00
+    
+    👤 What is your name?
+
+👤 Customer B (Maria): Maria Ivanova
+🤖 Bot → Customer B (Maria):
+    Thanks, Maria Ivanova! 📞 Please enter your phone number (e.g. +1 555 010 1234) so we can confirm your booking:
+
+👤 Customer B (Maria): 12345
+🤖 Bot → Customer B (Maria):
+    That doesn't look like a valid phone number. Please try again, e.g. +1 555 010 1234.
+
+👤 Customer B (Maria): +44 20 7946 0958
+🤖 Bot → Customer B (Maria):
+    Service: Consultation (30 min) (30 min)
+    Date: Sat, 19 Dec at 15:00
+    Name: Maria Ivanova
+    Phone: +44 20 7946 0958
+    
+    Press Confirm to book this slot:
+    [ ✅ Confirm ]  [ ❌ Cancel ]
+
+👆 Customer B (Maria) taps: ✅ Confirm
+↩️ Callback toast: Booked!
+
+✏️ Bot edits message for Customer B (Maria):
+    ✅ Booking confirmed! Your booking number is #2.
+    
+    Service: Consultation (30 min) (30 min)
+    Date: Sat, 19 Dec at 15:00
+    Name: Maria Ivanova
+    Phone: +44 20 7946 0958
+    
+    We will contact you on the phone number above if anything changes.
+
+🤖 Bot → Admin:
+    🆕 New booking #2
+    Service: Consultation (30 min) (30 min)
+    Date: Sat, 19 Dec at 15:00
+    Name: Maria Ivanova
+    Phone: +44 20 7946 0958
+    Telegram: @maria (id 202)
+
+==============================================================================
+DEMO 3 — Admin commands: /leads, /stats, /export
+==============================================================================
+👤 Admin: /leads
+🤖 Bot → Admin:
+    🗂 Latest 10 bookings:
+    #2 [new] Consultation (30 min) — Sat, 19 Dec 15:00 — Maria Ivanova, +44 20 7946 0958
+    #1 [new] Setup & onboarding (60 min) — Sat, 19 Dec 12:00 — Alex Morgan, +1 555 010 1234
+
+👤 Admin: /stats
+🤖 Bot → Admin:
+    📊 Booking stats
+    Total: 2
+    New: 2
+    Confirmed: 0
+    Done: 0
+    Cancelled: 0
+
+👤 Admin: /export
+📎 Bot → Admin: file leads_2026-12-18.csv (325 bytes) — 📎 All bookings as CSV
+
